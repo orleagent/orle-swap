@@ -1,0 +1,11 @@
+out/
+cache/
+node_modules/
+
+# Operator-local configuration and deployments
+/deployments/
+/local/
+.env
+.env.*
+*.key
+*.pem
