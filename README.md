@@ -2,7 +2,9 @@
 
 Swap contracts, routing SDK, token locks and private balances for Orle Agent. The router supports wallet and vault escrow orders through Uniswap. The stake contract provides fee discounts. The private pool and verifier check proofs for withdrawals and swaps.
 
-[Orle Core](https://github.com/paidbeam/orle-core) integrates the Swap SDK into its MCP tools. [Orle Pad](https://github.com/paidbeam/orle-pad) provides the job marketplace.
+[Website](https://orleagent.xyz) · [Documentation](https://orleagent.xyz/docs/)
+
+[Orle Core](https://github.com/orleagent/orle-core) integrates the Swap SDK into its MCP tools. [Orle Pad](https://github.com/orleagent/orle-pad) provides the job marketplace.
 
 ## Robinhood Chain mainnet
 
@@ -13,7 +15,7 @@ The router was deployed with staking and buybacks disabled. In this configuratio
 ## Build from source
 
 ```sh
-git clone --recurse-submodules https://github.com/paidbeam/orle-swap.git
+git clone --recurse-submodules https://github.com/orleagent/orle-swap.git
 cd orle-swap
 forge build
 forge test --match-contract TokenLockTest
