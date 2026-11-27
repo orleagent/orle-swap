@@ -8,6 +8,10 @@ import {ReentrancyGuardTransient} from "@openzeppelin/contracts/utils/Reentrancy
 
 import {OstraStake} from "./OstraStake.sol";
 
+interface IBuybackToken {
+    function OSTRA() external view returns (address);
+}
+
 interface IUniversalRouter {
     function execute(bytes calldata commands, bytes[] calldata inputs, uint256 deadline) external payable;
 }
@@ -92,7 +96,7 @@ contract OstraSwapEscrow {
 ///             order fills at the price asked or better, never below it); a stop below the market needs a price
 ///             feed, which this router does not read. announce publishes an order's terms for its executor.
 ///           A refund the token refuses is kept for refundTo (owed, claimOwed), counted from what actually left.
-///         No owner, no upgrade.
+///         No upgrades. When launched without staking and buybacks, the treasury can bind both contracts once.
 contract OstraRouter is ReentrancyGuardTransient {
     using SafeERC20 for IERC20;
 
@@ -105,10 +109,11 @@ contract OstraRouter is ReentrancyGuardTransient {
     IUniversalRouter public immutable UNIVERSAL_ROUTER;
     address public immutable USDG;
     address public immutable WETH;
-    OstraStake public immutable STAKE;
-    /// @notice OstraBuyback: receives half of every fee (rounded down).
-    address public immutable BUYBACK;
-    /// @notice Receives the rest of every fee.
+    OstraStake public STAKE;
+    /// @notice Receives half of every fee (rounded down) once buybacks are enabled.
+    address public BUYBACK;
+    uint16 private constant BASE_FEE_WITHOUT_STAKE_BPS = 20;
+    /// @notice Receives the whole fee before buybacks are enabled, and the other half afterwards.
     address public immutable TREASURY;
 
     /// @notice A leg: Universal Router commands and their inputs.
@@ -219,6 +224,10 @@ contract OstraRouter is ReentrancyGuardTransient {
     error NotExecutor();
     error NotCanceller();
     error EscrowShort(uint256 needed, uint256 held);
+    error TokenFeaturesUnavailable();
+    error InvalidTokenFeatures();
+
+    event TokenFeaturesConfigured(address indexed stake, address indexed buyback);
 
     constructor(address universalRouter, address usdg, address weth, address stake, address buyback, address treasury) {
         UNIVERSAL_ROUTER = IUniversalRouter(universalRouter);
@@ -227,6 +236,19 @@ contract OstraRouter is ReentrancyGuardTransient {
         STAKE = OstraStake(stake);
         BUYBACK = buyback;
         TREASURY = treasury;
+    }
+
+    /// @notice A router deployed before the token launch can bind both contracts once.
+    function configureTokenFeatures(address stake, address buyback) external {
+        if (msg.sender != TREASURY || address(STAKE) != address(0) || BUYBACK != address(0)) {
+            revert TokenFeaturesUnavailable();
+        }
+        if (stake.code.length == 0 || buyback.code.length == 0) revert InvalidTokenFeatures();
+        address token = address(OstraStake(stake).OSTRA());
+        if (token.code.length == 0 || IBuybackToken(buyback).OSTRA() != token) revert InvalidTokenFeatures();
+        STAKE = OstraStake(stake);
+        BUYBACK = buyback;
+        emit TokenFeaturesConfigured(stake, buyback);
     }
 
     /// @notice ETH comes in only as a leg's native output (from the Universal Router) or from WETH's withdraw.
@@ -557,7 +579,9 @@ contract OstraRouter is ReentrancyGuardTransient {
             hubAmount = _leg(j.tokenIn, j.amountIn, j.hub, legIn);
         }
 
-        uint16 feeBps = j.atBaseFee ? STAKE.FEE_BASE_BPS() : STAKE.feeBps(j.account);
+        uint16 feeBps = address(STAKE) == address(0)
+            ? BASE_FEE_WITHOUT_STAKE_BPS
+            : j.atBaseFee ? STAKE.FEE_BASE_BPS() : STAKE.feeBps(j.account);
         uint256 fee = (hubAmount * feeBps) / BPS;
         uint256 net = hubAmount - fee;
 
@@ -570,7 +594,7 @@ contract OstraRouter is ReentrancyGuardTransient {
         if (amountOut < j.minOut) revert TooLittleReceived(j.minOut, amountOut);
 
         if (fee != 0) {
-            uint256 toBuyback = fee / 2;
+            uint256 toBuyback = BUYBACK == address(0) ? 0 : fee / 2;
             if (toBuyback != 0) IERC20(j.hub).safeTransfer(BUYBACK, toBuyback);
             IERC20(j.hub).safeTransfer(TREASURY, fee - toBuyback);
         }

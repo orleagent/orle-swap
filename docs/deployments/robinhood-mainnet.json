@@ -1,0 +1,32 @@
+{
+  "network": "Robinhood Chain mainnet",
+  "chainId": 4663,
+  "verifiedAtBlock": "124312331",
+  "deployer": "0x51C150Cb90da2EABb871e8D88d114C82f89beb8e",
+  "contracts": {
+    "router": {
+      "address": "0x97c763AaF19b297873f8ed3Fc73109c1673d1C68",
+      "transactionHash": "0x9f5b4675bf208f5cb7b13ebb7b04658f52f8783194a8da8aa9ddd09ce9288984",
+      "block": "124247354",
+      "runtimeHash": "0x483bc080c47907bc73dc04a279e401d69c883ba335d8aa37368d784934813970",
+      "gasUsed": "2979066",
+      "feeWei": "59640901320000"
+    },
+    "spendVerifier": {
+      "address": "0xE775B89AF958f08fd42c2bB0c0f94c286664091F",
+      "transactionHash": "0x68bef5f75d8c9771a67c6db4cad9b303e02d742209b9589e4bd14f70f87fbf09",
+      "block": "124247384",
+      "runtimeHash": "0x9588c635f5033b2e90cfc0d9ab71af8ecec3b5c96cc0f1d858cbb67d30fbb85d",
+      "gasUsed": "5282941",
+      "feeWei": "106197679982000"
+    },
+    "privatePool": {
+      "address": "0xcb67D70058CB3D351B13731f7e159B3fD3249DCf",
+      "transactionHash": "0xbe6fea133e11c50dc509f8999e183c7e6a0b6df8b52f3b4c89f68c392f17a22a",
+      "block": "124247432",
+      "runtimeHash": "0x27803c6b7c4cdf0b82301abf94bf4dcbf965d97f12ce50e5829703a63a7a8df1",
+      "gasUsed": "2798509",
+      "feeWei": "55981374036000"
+    }
+  }
+}

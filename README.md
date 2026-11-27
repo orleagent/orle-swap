@@ -4,6 +4,12 @@ Swap contracts, routing SDK, token locks and private balances for Orle Agent. Th
 
 [Orle Core](https://github.com/paidbeam/orle-core) integrates the Swap SDK into its MCP tools. [Orle Pad](https://github.com/paidbeam/orle-pad) provides the job marketplace.
 
+## Robinhood Chain mainnet
+
+The router, spend verifier and private pool are deployed on chain ID 4663. The deployment record lists their addresses, creation transactions, block numbers and runtime bytecode hashes. [Swap mainnet deployment](docs/deployments/robinhood-mainnet.json)
+
+The router was deployed with staking and buybacks disabled. In this configuration, it charges a 20-basis-point fee and sends the full fee to the Orle treasury.
+
 ## Build from source
 
 ```sh
@@ -21,7 +27,7 @@ The [privacy workspace](privacy/) contains the Rust prover and Solidity verifier
 
 The deployment script takes an explicit `ORLE_SWAP_CONFIG` JSON file with `chainId`, `stakeToken`, `settlementToken`, `wrappedNative`, `universalRouter`, `treasury`, `curve`, and `poolHook`. The RPC and signer are supplied as operator-local files. The script checks that the RPC chain matches the configuration and binds resumable deployment progress to the configured dependencies and deployer.
 
-The independent token, pools and routing profile still need to be selected and verified before release. Historical fork tests exercise the reference deployment on a simulated chain.
+Historical fork tests exercise the reference deployment on a simulated chain.
 
 ## Source and license
 

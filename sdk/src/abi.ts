@@ -373,6 +373,24 @@ export const ostraRouterAbi = [
   },
   {
     "type": "function",
+    "name": "configureTokenFeatures",
+    "inputs": [
+      {
+        "name": "stake",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "buyback",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "escrowAddress",
     "inputs": [
       {
@@ -1379,6 +1397,25 @@ export const ostraRouterAbi = [
   },
   {
     "type": "event",
+    "name": "TokenFeaturesConfigured",
+    "inputs": [
+      {
+        "name": "stake",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "buyback",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "TrancheExecuted",
     "inputs": [
       {
@@ -1462,6 +1499,11 @@ export const ostraRouterAbi = [
   },
   {
     "type": "error",
+    "name": "InvalidTokenFeatures",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "LegLeftInput",
     "inputs": []
   },
@@ -1540,6 +1582,11 @@ export const ostraRouterAbi = [
   {
     "type": "error",
     "name": "SameToken",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "TokenFeaturesUnavailable",
     "inputs": []
   },
   {
