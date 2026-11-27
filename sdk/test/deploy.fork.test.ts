@@ -1,4 +1,4 @@
-// The deploy script (scripts/deploy.ts) on a fork of Robinhood Chain mainnet (anvil, OSTRA_FORK_RPC or the public
+// The deploy script (scripts/deploy.ts) on a fork of Robinhood Chain mainnet (anvil, ORLE_FORK_RPC or the public
 // RPC), at the chain's own gas price: the five contracts are deployed from the Foundry build by Ostra's deployer
 // account (impersonated: its key never leaves the VPS), within the gas budget; a deployment stopped midway goes on from
 // what its progress kept; the record's check accepts them and refuses a record that names the wrong contract, and a
@@ -22,7 +22,7 @@ let client: PublicClient;
 let d: SwapDeployment;
 
 before(async () => {
-  const fork = process.env.OSTRA_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
+  const fork = process.env.ORLE_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
   anvil = spawn("anvil", ["--fork-url", fork, "--port", String(PORT), "--auto-impersonate"], { stdio: ["ignore", "ignore", "pipe"] });
   let anvilErr = "";
   anvil.stderr?.on("data", (b: Buffer) => {

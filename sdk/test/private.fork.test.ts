@@ -1,4 +1,4 @@
-// Private balances through the SDK, on a fork of Robinhood Chain mainnet (anvil, OSTRA_FORK_RPC or the public
+// Private balances through the SDK, on a fork of Robinhood Chain mainnet (anvil, ORLE_FORK_RPC or the public
 // RPC): OstraRouter, SpendVerifier and OstraPrivatePool are deployed from the Foundry build, every proof is made by
 // ostra-prove (privacy/target/release/ostra-prove, operating-system randomness) from the trees the SDK rebuilds out
 // of the pool's events, and the SDK's bind hashes must be the pool's own. Needs `forge build`, the prover built
@@ -120,7 +120,7 @@ async function assertTreesMatch(): Promise<void> {
 }
 
 before(async () => {
-  const fork = process.env.OSTRA_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
+  const fork = process.env.ORLE_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
   anvil = spawn("anvil", ["--fork-url", fork, "--port", String(PORT), "--base-fee", "0", "--gas-price", "0", "--gas-limit", "60000000"], { stdio: ["ignore", "ignore", "pipe"] });
   let anvilErr = "";
   anvil.stderr?.on("data", (b: Buffer) => {

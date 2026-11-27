@@ -12,10 +12,10 @@
 // Amounts below the dust limits wait for the next run. The launches are read from the public RPC's logs; when that
 // read fails, the run goes on with USDG, ETH and OSTRA.
 //
-//   OSTRA_DEPLOYER_KEY_FILE   (0600) default /etc/ostra/deployer.key; never printed
-//   OSTRA_RPC_URL_FILE        (0600) default /etc/ostra/robinhood-rpc.url; never printed
-//   OSTRA_SWAP_DEPLOYMENT     default ../../deployments/robinhood-mainnet.json
-//   OSTRA_DEPLOYMENT          the Ostra deployment record with the launchpad (default
+//   ORLE_DEPLOYER_KEY_FILE   (0600) default /etc/ostra/deployer.key; never printed
+//   ORLE_RPC_URL_FILE        (0600) default /etc/ostra/robinhood-rpc.url; never printed
+//   ORLE_SWAP_DEPLOYMENT     default ../../deployments/robinhood-mainnet.json
+//   ORLE_DEPLOYMENT          the Ostra deployment record with the launchpad (default
 //                             /srv/apps/ostra-robinhood/deployments/robinhood-mainnet.json)
 
 import { readFileSync, statSync } from "node:fs";
@@ -63,10 +63,10 @@ export type BuybackRun = {
 };
 
 async function main(): Promise<void> {
-  const keyFile = process.env.OSTRA_DEPLOYER_KEY_FILE || "/etc/ostra/deployer.key";
-  const rpcUrl = privateFile(process.env.OSTRA_RPC_URL_FILE || "/etc/ostra/robinhood-rpc.url", "the RPC URL file");
-  const swapPath = process.env.OSTRA_SWAP_DEPLOYMENT || fileURLToPath(new URL("../../deployments/robinhood-mainnet.json", import.meta.url));
-  const ostraPath = process.env.OSTRA_DEPLOYMENT || "/srv/apps/ostra-robinhood/deployments/robinhood-mainnet.json";
+  const keyFile = process.env.ORLE_DEPLOYER_KEY_FILE || "/etc/ostra/deployer.key";
+  const rpcUrl = privateFile(process.env.ORLE_RPC_URL_FILE || "/etc/ostra/robinhood-rpc.url", "the RPC URL file");
+  const swapPath = process.env.ORLE_SWAP_DEPLOYMENT || fileURLToPath(new URL("../../deployments/robinhood-mainnet.json", import.meta.url));
+  const ostraPath = process.env.ORLE_DEPLOYMENT || "/srv/apps/ostra-robinhood/deployments/robinhood-mainnet.json";
   const key = privateFile(keyFile, "the deployer key file");
   if (!/^0x[0-9a-fA-F]{64}$/.test(key)) throw new Error(`${keyFile} does not hold a 32-byte hex private key`);
   const account = privateKeyToAccount(key as Hex);

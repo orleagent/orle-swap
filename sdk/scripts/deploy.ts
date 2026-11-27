@@ -1,6 +1,6 @@
 // Deploy and verify the Swap contracts using an explicit dependency record.
-// Set ORLE_SWAP_CONFIG, OSTRA_DEPLOYER_KEY_FILE, OSTRA_RPC_URL_FILE and
-// OSTRA_SWAP_DEPLOYMENT. Deployment output and credentials stay operator-local.
+// Set ORLE_SWAP_CONFIG, ORLE_DEPLOYER_KEY_FILE, ORLE_RPC_URL_FILE and
+// ORLE_SWAP_DEPLOYMENT. Deployment output and credentials stay operator-local.
 
 import { accessSync, constants as fsConstants, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -187,7 +187,7 @@ export async function checkSwapDeployment(c: PublicClient, d: SwapDeployment, ow
 }
 
 function defaultOutDir(): string {
-  return process.env.OSTRA_OUT_DIR || fileURLToPath(new URL("../../out", import.meta.url));
+  return process.env.ORLE_OUT_DIR || fileURLToPath(new URL("../../out", import.meta.url));
 }
 
 /** Throws unless every contract of the build fits MAX_CODE_BYTES (checked before anything is deployed). */
@@ -288,9 +288,9 @@ function writeAtomic(path: string, json: unknown): void {
 
 async function main(): Promise<void> {
   const dependencies = readDependencies(required("ORLE_SWAP_CONFIG"));
-  const keyFile = required("OSTRA_DEPLOYER_KEY_FILE");
-  const rpcFile = required("OSTRA_RPC_URL_FILE");
-  const out = required("OSTRA_SWAP_DEPLOYMENT");
+  const keyFile = required("ORLE_DEPLOYER_KEY_FILE");
+  const rpcFile = required("ORLE_RPC_URL_FILE");
+  const out = required("ORLE_SWAP_DEPLOYMENT");
   const outDir = defaultOutDir();
   const rpcUrl = privateFile(rpcFile, "the RPC URL file");
   const key = privateFile(keyFile, "the deployer key file");

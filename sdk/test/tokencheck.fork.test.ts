@@ -1,5 +1,5 @@
 // Ostra Swap's token check (tokencheck.ts) on a fork of Robinhood Chain mainnet pinned at FORK_BLOCK (anvil,
-// OSTRA_FORK_RPC or the public RPC; the block must be served, so an archive RPC), against the live OstraRouter
+// ORLE_FORK_RPC or the public RPC; the block must be served, so an archive RPC), against the live OstraRouter
 // (deployments/robinhood-mainnet.json) and real tokens, each verdict as that block's pools give it:
 //   * $OSTRA, NVDA (a stock token) and a token whose only pool is a hookless native ETH / token pool of Uniswap v4
 //     that held only the token before anyone bought (a sale quoted before the buy finds no liquidity: the check
@@ -64,7 +64,7 @@ const index = new PoolIndex();
 const router = parseSwapDeployment(JSON.parse(readFileSync(new URL("../../deployments/robinhood-mainnet.json", import.meta.url), "utf8"))).router;
 
 before(async () => {
-  const fork = process.env.OSTRA_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
+  const fork = process.env.ORLE_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
   anvil = spawn("anvil", ["--fork-url", fork, "--fork-block-number", FORK_BLOCK.toString(), "--port", String(PORT), "--base-fee", "0", "--gas-price", "0"], { stdio: ["ignore", "ignore", "pipe"] });
   let anvilErr = "";
   anvil.stderr?.on("data", (b: Buffer) => {

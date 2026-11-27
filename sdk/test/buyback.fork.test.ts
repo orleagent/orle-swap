@@ -2,7 +2,7 @@
 // deployer (impersonated) as OstraBuyback's keeper and OstraDispatcher's owner claims the launchpad's buyback part to
 // OstraBuyback, keeps what is under the dust limits for later, and buys OSTRA with OstraBuyback's WETH in the pool Pons
 // graduated OSTRA to (burnOnRouter), sending all of it to the burn address.
-// Needs anvil on PATH (OSTRA_FORK_RPC or the public RPC).
+// Needs anvil on PATH (ORLE_FORK_RPC or the public RPC).
 
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -64,7 +64,7 @@ async function send(to: Address, data: Hex, value = 0n): Promise<void> {
 
 before(async () => {
   if (OSTRA_RECORD === null) return;
-  const fork = process.env.OSTRA_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
+  const fork = process.env.ORLE_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
   anvil = spawn("anvil", ["--fork-url", fork, "--port", String(PORT), "--base-fee", "0", "--gas-price", "0"], { stdio: ["ignore", "ignore", "pipe"] });
   let anvilErr = "";
   anvil.stderr?.on("data", (b: Buffer) => {

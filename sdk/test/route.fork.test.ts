@@ -1,4 +1,4 @@
-// Routes found by the SDK, run on a fork of Robinhood Chain mainnet (anvil, OSTRA_FORK_RPC or the public RPC):
+// Routes found by the SDK, run on a fork of Robinhood Chain mainnet (anvil, ORLE_FORK_RPC or the public RPC):
 // the three contracts are deployed from the Foundry build, and every route the SDK picks is sent through
 // OstraRouter and must pay exactly what it quoted (same state, no other transaction in between). Pools are found
 // with the public RPC's logs, as in production. Needs `forge build` first and anvil on PATH.
@@ -101,7 +101,7 @@ async function swap(tokenIn: Address, tokenOut: Address, amountIn: bigint): Prom
 }
 
 before(async () => {
-  const fork = process.env.OSTRA_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
+  const fork = process.env.ORLE_FORK_RPC || ROBINHOOD_PUBLIC_RPC;
   anvil = spawn("anvil", ["--fork-url", fork, "--port", String(PORT), "--base-fee", "0", "--gas-price", "0"], { stdio: ["ignore", "ignore", "pipe"] });
   let anvilErr = "";
   anvil.stderr?.on("data", (b: Buffer) => {
